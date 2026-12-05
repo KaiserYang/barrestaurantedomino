@@ -1,0 +1,78 @@
+.christmas-menu-page .menu-sheet {
+  margin: 0;
+  padding: 52px max(24px, calc((100% - 1352px) / 2)) 60px;
+  background: var(--paper) url("../../Resources/navidadbackground.png") center top / 110% 100% no-repeat;
+}
+
+.menu-sheet .masthead { max-width: 820px; margin: 0 auto 44px; text-align: center; }
+.menu-sheet h1 { margin: 0 0 20px; color: var(--terracotta-dark); font-size: clamp(38px, 6vw, 66px); line-height: 1.1; font-weight: normal; }
+.menu-sheet .intro { margin: 0; color: var(--muted); font: 16px/1.7 Arial, sans-serif; }
+.menu-sheet .christmas-contact-cta { color: #b40d13; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.menu-sheet .christmas-contact-cta:hover { color: var(--terracotta-dark); }
+.menu-sheet .christmas-contact-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.menu-sheet .menus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.menu-sheet .menu {
+  --menu-red: #b40d13;
+  --menu-gold: #ce921f;
+  min-width: 0;
+  padding: 16px 14px 20px;
+  color: #172337;
+  background: radial-gradient(ellipse at top left, #fffdf0, transparent 70%), #fff5d8;
+  border: 1px solid var(--menu-gold);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 4px #fff9e6, inset 0 0 0 5px #ce921f55;
+}
+.menu-sheet h2 {
+  margin: 0 0 16px;
+  padding: 8px 4px;
+  border: 2px solid var(--menu-gold);
+  background: var(--menu-red);
+  color: #fff9e6;
+  text-align: center;
+  font: bold clamp(16px, 1.5vw, 21px)/1.3 Georgia, serif;
+  white-space: nowrap;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.menu-sheet h2 span { display: inline; font-size: inherit; }
+.menu-sheet h3 {
+  margin: 20px 0 7px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--menu-gold);
+  color: var(--menu-red);
+  font: bold 18px/1.2 "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  text-transform: uppercase;
+}
+.menu-sheet h3.sharing { margin-top: 0; font-size: 16px; text-align: center; text-transform: none; }
+.menu-sheet ul { margin: 0; padding-left: 18px; }
+.menu-sheet li { margin: 6px 0; padding-left: 3px; font: 16px/1.3 "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif; }
+.menu-sheet li::marker { color: var(--menu-red); }
+.menu-sheet .offer { max-width: 760px; margin: 44px auto 0; text-align: center; color: var(--muted); font: 14px/1.7 Arial, sans-serif; }
+
+@media (max-width: 1100px) {
+  .menu-sheet .menus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+}
+
+@media (max-width: 600px) {
+  .christmas-menu-page .menu-sheet { padding: 32px 20px 40px; }
+  .menu-sheet .masthead { margin-bottom: 32px; text-align: left; }
+  .menu-sheet .menus { grid-template-columns: 1fr; }
+  .menu-sheet h2 { font-size: clamp(16px, 4.5vw, 22px); }
+  .menu-sheet .offer br { display: none; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  .christmas-menu-page { background: white; }
+  .christmas-menu-page .site-header, .christmas-menu-page .site-footer { display: none; }
+  .christmas-menu-page .menu-sheet { padding: 0; background: white; }
+  .menu-sheet .masthead { margin-bottom: 20px; }
+  .menu-sheet h1 { font-size: 30px; }
+  .menu-sheet .intro { font-size: 12px; }
+  .menu-sheet .menus { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .menu-sheet .menu { padding: 12px; box-shadow: none; break-inside: avoid; }
+  .menu-sheet h2, .menu-sheet h2 span { font-size: 16px; }
+  .menu-sheet h3.sharing { font-size: 11px; }
+  .menu-sheet h3 { margin-top: 14px; font-size: 11px; }
+  .menu-sheet li { font-size: 10px; margin: 5px 0; }
+  .menu-sheet .offer { margin-top: 20px; font-size: 11px; }
+}
